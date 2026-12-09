@@ -1,0 +1,25 @@
+datasets:
+  - path: datasets/microperf
+
+# Default: oracle agent for verification
+agents:
+  - name: oracle
+
+# Uncomment to run with other agents (parity: pin exact versions/model ids):
+# agents:
+#   - name: claude-code
+#     model_name: deepseek/deepseek-v4.1-flash   # TODO: exact dated id from the team
+#
+# agents:
+#   - name: openhands
+#     model_name: deepseek/deepseek-v4.1-flash
+
+environment:
+  type: docker   # needs privileged containers (Docker-in-Docker)
+  delete: true
+
+orchestrator:
+  type: local
+  # Each trial runs a full microservice stack plus load generation and is
+  # latency-sensitive: run trials one at a time to avoid cross-trial noise.
+  n_concurrent_trials: 1
