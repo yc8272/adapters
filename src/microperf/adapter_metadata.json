@@ -1,7 +1,7 @@
 [
   {
     "adapter_name": "microperf",
-    "adapter_builders": ["TODO Your Name (you@example.com)"],
+    "adapter_builders": ["Yingxi Chen (yingxi.chen@outlook.com)"],
     "original_benchmark": [
       {
         "split": "full",

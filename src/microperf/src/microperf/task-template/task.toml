@@ -2,8 +2,16 @@ version = "1.0"
 
 [task]
 name = "{task_name}"
-# TODO: copy the author list from arXiv:2610.29695 (add emails if published).
-authors = [{ name = "MicroPerf-Bench authors (arXiv:2610.29695)" }]
+# Authors of arXiv:2610.29695, in paper order (no emails listed on the abs page).
+authors = [
+    { name = "Yanze Zhang" },
+    { name = "Maggie Yongqi Guan" },
+    { name = "Shudong Liu" },
+    { name = "Qi Hao" },
+    { name = "Kanye Ye Wang" },
+    { name = "Meng Qu" },
+    { name = "Xiaobo Zhou" },
+]
 
 [metadata]
 difficulty = "hard"

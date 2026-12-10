@@ -20,9 +20,9 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
 MICROPERF_REPO_URL = "https://github.com/zyzcjnb/microperf.git"
-# Pin the upstream revision used for the adapter / parity runs.
-# TODO: replace with the exact commit you validate against.
-MICROPERF_COMMIT = "main"
+# Pin the upstream revision used for the adapter / parity runs (validated with
+# local oracle runs on hotel-c2 and martian-c2, 2026-12-09).
+MICROPERF_COMMIT = "89c3088a4561890b11a3fe60fb9d1c2038a4214f"
 DEFAULT_OUTPUT_DIR = Path("datasets/microperf")
 
 
@@ -60,6 +60,14 @@ def main() -> int:
         tmp = tempfile.TemporaryDirectory()
         root = clone(Path(tmp.name), MICROPERF_COMMIT)
 
+    commit = resolve_commit(root)
+    if commit != MICROPERF_COMMIT:
+        logger.warning(
+            "microperf checkout is at %s, not the pinned %s; generated tasks may differ",
+            commit,
+            MICROPERF_COMMIT,
+        )
+
     try:
         adapter = MicroPerfAdapter(
             root,
@@ -69,7 +77,7 @@ def main() -> int:
             split=args.split,
             limit=args.limit,
             overwrite=args.overwrite,
-            upstream_commit=resolve_commit(root),
+            upstream_commit=commit,
         )
         written = adapter.run()
         logger.info("Generated %d task(s) in %s", len(written), args.output_dir)
